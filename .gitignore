@@ -1,0 +1,7 @@
+.DS_Store
+backgrounds/
+*.jpg
+*.jpeg
+*.png
+*.webp
+!preview.png

@@ -1,0 +1,123 @@
+# Herdr Nocturne
+
+Nocturne is a warm, photo-backed Herdr layout for macOS. It combines a
+translucent sidebar, rounded terminal panes, dusk-colored controls, agent
+status sections, and a rotating personal-photo background.
+
+![Nocturne preview](preview.png)
+
+## Requirements
+
+- Herdr app with support for custom layouts and mods
+- macOS (`sips` is used to normalize images to JPEG)
+- Python 3 for the background rotation script
+- At least one image in `~/Pictures/backgrounds`, or another directory set
+  with `HERDR_BACKGROUND_DIR`
+
+Supported source formats are `.jpg`, `.jpeg`, `.png`, and `.webp`.
+
+## Install
+
+From this repository:
+
+```sh
+mkdir -p ~/.config/herdr-app/layouts ~/.config/herdr-app/themes
+cp layouts/nocturne.json layouts/nocturne.svg ~/.config/herdr-app/layouts/
+cp themes/nocturne.json ~/.config/herdr-app/themes/
+cp -R mods/* ~/.config/herdr-app/mods/
+```
+
+Pick an initial background and switch to the layout:
+
+```sh
+./scripts/rotate-background.sh
+herdr-app do layout.switch '{"name":"nocturne"}'
+```
+
+The layout and mods hot-reload while Herdr is running. To validate a mod:
+
+```sh
+herdr-app check ~/.config/herdr-app/mods/modern-background
+herdr-app check ~/.config/herdr-app/mods/modern-tabs
+```
+
+## Backgrounds
+
+The automatic script chooses a random image and writes:
+
+```text
+~/.config/herdr-app/backgrounds/nocturne-current.jpg
+```
+
+Use another source directory:
+
+```sh
+HERDR_BACKGROUND_DIR="$HOME/Pictures/landscapes" \
+  ./scripts/rotate-background.sh
+```
+
+The in-app **Shuffle** button uses the live Herdr mod and creates a
+cache-busting image under `~/.config/herdr-app/backgrounds/`, then applies the
+new layout immediately.
+
+The same process can be tested without the button:
+
+```sh
+herdr-app do modern-background.shuffle
+```
+
+`{"ok":true}` means Herdr accepted the command. The active layout should also
+show a new `backgrounds/nocturne-<timestamp>.jpg` image path.
+
+## Optional automatic rotation
+
+`com.kiyarash.herdr-nocturne.plist` is an optional macOS `launchd` job that
+runs the script at login and every 15 minutes. Replace its placeholder paths
+with the checkout path before installing it:
+
+```sh
+cp com.kiyarash.herdr-nocturne.plist \
+  ~/Library/LaunchAgents/com.kiyarash.herdr-nocturne.plist
+launchctl bootstrap "gui/$(id -u)" \
+  ~/Library/LaunchAgents/com.kiyarash.herdr-nocturne.plist
+```
+
+To stop it:
+
+```sh
+launchctl bootout "gui/$(id -u)/com.kiyarash.herdr-nocturne"
+```
+
+## Included parts
+
+- `layouts/nocturne.json` — window structure, pane framing, sidebar,
+  panels, colors, and background reference.
+- `layouts/nocturne.svg` — layout preview.
+- `themes/nocturne.json` — warm dusk terminal and UI colors.
+- `mods/modern-background` — chooses and converts photos, handles the
+  `modern-background.shuffle` command, and applies the active layout.
+- `mods/modern-tabs` — custom tab bar, panel controls, tab scrolling, and the
+  **Shuffle** button.
+- `mods/modern-spaces` — space sidebar with Git/worktree information.
+- `mods/modern-agents` — agent grouping, status sections, and sorting.
+- `mods/modern-chrome` — title bar, search, sidebar toggle, settings, and
+  machine controls.
+- `mods/modern-pane` — terminal pane headers and pane actions.
+- `scripts/rotate-background.sh` — standalone background picker.
+- `com.kiyarash.herdr-nocturne.plist` — optional macOS scheduler.
+
+## Sharing
+
+This project does not include personal photos. A public copy should provide a
+neutral preview image or document that users must supply their own images.
+Do not commit contents from `~/Pictures/backgrounds`.
+
+For Herdr’s public layout catalog, publish the repository with the GitHub
+topic:
+
+```text
+herdr-layout
+```
+
+The existing SVG preview is useful for local Herdr settings, but it does not
+replace the catalog’s `preview.png`.
