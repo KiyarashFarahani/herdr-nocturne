@@ -1,0 +1,19 @@
+Herdr Nocturne
+Copyright (c) 2026 Kiyarash Farahani
+
+The following files are adapted from Herdr (https://github.com/herdrdev/herdr-app):
+
+  mods/modern-agents/main.js  — defaults/mods/agents/main.js
+  mods/modern-spaces/main.js  — defaults/mods/spaces/main.js
+  mods/modern-chrome/main.js  — defaults/mods/workspace-chrome/main.js
+  mods/modern-pane/main.js    — defaults/mods/pane/main.js
+  mods/modern-tabs/main.js    — defaults/mods/tabs/main.js
+
+Herdr's source is licensed under the Apache License, Version 2.0.
+A copy is included in licenses/Herdr-Apache-2.0.txt. These adapted files
+retain that license. Changes by Kiyarash Farahani include Nocturne's
+transparent surfaces, warm colors, pane framing, and background shuffle control.
+
+Nocturne's original contributions are licensed under the MIT License in LICENSE.
+The screenshot is a visual preview; the repository does not bundle the
+background image shown in it as a reusable image asset.

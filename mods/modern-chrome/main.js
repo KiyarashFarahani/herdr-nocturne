@@ -1,3 +1,5 @@
+// Adapted from Herdr defaults/mods/workspace-chrome/main.js (Apache-2.0).
+// Modified by Kiyarash Farahani for Nocturne. See NOTICE and licenses/Herdr-Apache-2.0.txt.
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { theme, run, props, window, shared, setShared, updates, layout } from "herdr";

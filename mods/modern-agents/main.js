@@ -1,3 +1,5 @@
+// Adapted from Herdr defaults/mods/agents/main.js (Apache-2.0).
+// Modified by Kiyarash Farahani for Nocturne. See NOTICE and licenses/Herdr-Apache-2.0.txt.
 // Agents in grouped or priority views; parents take their most urgent sub-agent's place.
 
 import { View, div, image, svg } from "gpui-kit";

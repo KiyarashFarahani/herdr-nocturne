@@ -21,7 +21,7 @@ Supported source formats are `.jpg`, `.jpeg`, `.png`, and `.webp`.
 From this repository:
 
 ```sh
-mkdir -p ~/.config/herdr-app/layouts ~/.config/herdr-app/themes
+mkdir -p ~/.config/herdr-app/layouts ~/.config/herdr-app/themes ~/.config/herdr-app/mods
 cp layouts/nocturne.json layouts/nocturne.svg ~/.config/herdr-app/layouts/
 cp themes/nocturne.json ~/.config/herdr-app/themes/
 cp -R mods/* ~/.config/herdr-app/mods/
@@ -49,12 +49,24 @@ The automatic script chooses a random image and writes:
 ~/.config/herdr-app/backgrounds/nocturne-current.jpg
 ```
 
-Use another source directory:
+Choose another source directory (the script remembers it for Shuffle and future runs):
 
 ```sh
 HERDR_BACKGROUND_DIR="$HOME/Pictures/landscapes" \
   ./scripts/rotate-background.sh
 ```
+
+The selected folder is stored in `~/.config/herdr-app/nocturne-background.json`:
+
+```json
+{ "directory": "/absolute/path/to/your/images" }
+```
+
+Both the script and the app read this file. Without it they use
+`~/Pictures/backgrounds`. You can edit the file directly; use an absolute path.
+`HERDR_BACKGROUND_DIR` overrides the saved folder for the script and saves the
+new choice after a successful conversion. You do not need to restart Herdr.
+Missing folders, empty folders, and conversion failures show an in-app error.
 
 The in-app **Shuffle** button uses the live Herdr mod and creates a
 cache-busting image under `~/.config/herdr-app/backgrounds/`, then applies the
@@ -108,9 +120,9 @@ launchctl bootout "gui/$(id -u)/com.kiyarash.herdr-nocturne"
 
 ## Sharing
 
-This project does not include personal photos. A public copy should provide a
-neutral preview image or document that users must supply their own images.
-Do not commit contents from `~/Pictures/backgrounds`.
+The screenshot previews the design; users supply their own background images.
+Background source images are not bundled. Do not commit contents from
+`~/Pictures/backgrounds`.
 
 For Herdr’s public layout catalog, publish the repository with the GitHub
 topic:
@@ -119,5 +131,23 @@ topic:
 herdr-layout
 ```
 
-The existing SVG preview is useful for local Herdr settings, but it does not
-replace the catalog’s `preview.png`.
+The SVG preview is used in local Herdr settings; `preview.png` is the
+screenshot used by the catalog.
+
+## License
+
+Original Nocturne contributions use the MIT License in `LICENSE`. The five
+adapted Herdr interface mods retain Apache-2.0; see `NOTICE` and
+`licenses/Herdr-Apache-2.0.txt` for their origins and license. The background
+shown in the screenshot is not supplied as a reusable image asset.
+
+## Verification
+
+```sh
+python3 tests/test_background.py
+node tests/background-mod.mjs
+herdr-app check mods/modern-background
+```
+
+The first check uses real macOS image conversion in a temporary folder. The
+second checks the mod's folder selection and error paths with mocked Herdr APIs.

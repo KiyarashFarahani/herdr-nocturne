@@ -1,3 +1,5 @@
+// Adapted from Herdr defaults/mods/pane/main.js (Apache-2.0).
+// Modified by Kiyarash Farahani for Nocturne. See NOTICE and licenses/Herdr-Apache-2.0.txt.
 // A pane's header, for layouts that frame their panes:
 //   { "tab": "active", "pane": { "header": { "content": { "mod": "pane" } } } }
 // Shows the program's icon (the app's program table), the agent's name or

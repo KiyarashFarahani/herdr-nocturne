@@ -1,22 +1,34 @@
 #!/bin/sh
 set -eu
-SOURCE_DIR=${HERDR_BACKGROUND_DIR:-"$HOME/Pictures/backgrounds"}
-DEST_DIR=${HERDR_APP_HOME:-"$HOME/.config/herdr-app"}/backgrounds
+APP_DIR=${HERDR_APP_HOME:-"$HOME/.config/herdr-app"}
+DEST_DIR="$APP_DIR/backgrounds"
 DEST="$DEST_DIR/nocturne-current.jpg"
 mkdir -p "$DEST_DIR"
-SOURCE_DIR="$SOURCE_DIR" DEST="$DEST" python3 - <<'PY'
-import os, random, subprocess
+APP_DIR="$APP_DIR" DEST="$DEST" python3 - <<'PY'
+import json, os, random, subprocess, tempfile
 from pathlib import Path
-source = Path(os.environ["SOURCE_DIR"]).expanduser()
+config_path = Path(os.environ["APP_DIR"]) / "nocturne-background.json"
+config = json.loads(config_path.read_text()) if config_path.exists() else {}
+directory = os.environ.get("HERDR_BACKGROUND_DIR") or config.get("directory", str(Path.home() / "Pictures/backgrounds"))
+if not isinstance(directory, str) or not directory:
+    raise SystemExit("Set directory to an image-folder path in nocturne-background.json.")
+source = Path(directory).expanduser().resolve()
+if not source.is_dir():
+    raise SystemExit(f"Image directory does not exist: {source}")
 dest = Path(os.environ["DEST"])
 extensions = {".jpg", ".jpeg", ".png", ".webp"}
 files = [p for p in source.rglob("*") if p.is_file() and p.suffix.lower() in extensions]
 if not files:
     raise SystemExit(f"No images found in {source}")
 chosen = random.choice(files)
-if subprocess.run(["which", "sips"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-    subprocess.run(["sips", "-s", "format", "jpeg", str(chosen), "--out", str(dest)], check=True, stdout=subprocess.DEVNULL)
-else:
-    dest.write_bytes(chosen.read_bytes())
+with tempfile.TemporaryDirectory(dir=dest.parent) as staging:
+    converted = Path(staging) / "background.jpg"
+    subprocess.run(["sips", "-s", "format", "jpeg", str(chosen), "--out", str(converted)], check=True, stdout=subprocess.DEVNULL)
+    converted.replace(dest)
+    # Replace whole files so the app never reads a partly written image or config.
+    config["directory"] = str(source)
+    saved = Path(staging) / "config.json"
+    saved.write_text(json.dumps(config, indent=2) + "\n")
+    saved.replace(config_path)
 print(f"background: {chosen}")
 PY

@@ -1,3 +1,5 @@
+// Adapted from Herdr defaults/mods/tabs/main.js (Apache-2.0).
+// Modified by Kiyarash Farahani for Nocturne. See NOTICE and licenses/Herdr-Apache-2.0.txt.
 import { View, div, svg, image } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
 import { spaces, panes, run, openOverlay, theme, window, shared, layout, settings } from "herdr";

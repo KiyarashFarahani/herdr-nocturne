@@ -1,3 +1,5 @@
+// Adapted from Herdr defaults/mods/spaces/main.js (Apache-2.0).
+// Modified by Kiyarash Farahani for Nocturne. See NOTICE and licenses/Herdr-Apache-2.0.txt.
 // Workspace spaces: stable colored avatars, worktrees under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
 // its first terminal is in now, only where unusual: branch, ahead/behind. Agent state lives in the agents list, not here. Click to
