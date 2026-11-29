@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const source = readFileSync(new URL('../mods/modern-background/main.js', import.meta.url), 'utf8')
-  .replace(/^import .*;\n/gm, '').replace('export default class', 'globalThis.Background = class');
+  .replace(/\r\n/g, '\n').replace(/^import .*;\n/gm, '').replace('export default class', 'globalThis.Background = class');
 for (const platform of ['macos', 'linux', 'windows']) {
   for (const scenario of ['success', 'failed', 'fallback', 'no-python']) {
     const calls = [], applied = [], errors = [];
