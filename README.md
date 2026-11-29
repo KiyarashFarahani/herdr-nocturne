@@ -179,8 +179,9 @@ screenshot used by the catalog.
 
 Original Nocturne contributions use the MIT License in `LICENSE`. The five
 adapted Herdr interface mods retain Apache-2.0; see `NOTICE` and
-`licenses/Herdr-Apache-2.0.txt` for their origins and license. The background
-shown in the screenshot is not supplied as a reusable image asset.
+`licenses/Herdr-Apache-2.0.txt` for their origins and license. The preview uses
+the bundled Thomas Cole painting; its exact source is recorded in
+`ARTWORKS.md` and `ARTWORKS.sources.json`.
 
 ## Verification
 

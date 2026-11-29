@@ -15,8 +15,8 @@ retain that license. Changes by Kiyarash Farahani include Nocturne's
 transparent surfaces, warm colors, pane framing, and background shuffle control.
 
 Nocturne's original contributions are licensed under the MIT License in LICENSE.
-The screenshot is a visual preview; the repository does not bundle the
-background image shown in it as a reusable image asset.
+The screenshot uses the bundled Thomas Cole painting, Home in the Woods (1847).
+Exact artwork sources and file hashes are recorded in ARTWORKS.sources.json.
 
 Bundled starter paintings in mods/modern-background/images/ reproduce
 public-domain artworks. See ARTWORKS.md for artists, titles, dates, and

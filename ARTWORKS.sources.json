@@ -1,0 +1,123 @@
+{
+  "artworks": [
+    {
+      "filename": "thomas_cole_home_in_the_woods_1847.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Home_in_the_Woods_1847_Thomas_Cole.jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/8/89/Home_in_the_Woods_1847_Thomas_Cole.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:Home_in_the_Woods_1847_Thomas_Cole.jpeg?oldid=1301691956",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:08.034695+00:00",
+      "sha256": "112f975293b1cb6b4fb3e85d7759f1a1ae284944ae19fa9deda6f7fc90901e92",
+      "bytes": 293081,
+      "artist": "Thomas Cole",
+      "title": "Home in the Woods",
+      "date": "1847",
+      "transformation": "None; original download"
+    },
+    {
+      "filename": "bernardo_bellotto_view_of_warsaw_from_praga_c_1770.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:B.Bellotto_View_of_Warsaw_from_Praga.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/4b/B.Bellotto_View_of_Warsaw_from_Praga.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:B.Bellotto_View_of_Warsaw_from_Praga.jpg?oldid=1071349232",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:09.421468+00:00",
+      "sha256": "53a3a54eb1ccd2343ed0f8c3c73fe67281fbd22a55754716bb9f07fa5d3ac41e",
+      "bytes": 6199909,
+      "artist": "Bernardo Bellotto",
+      "title": "View of Warsaw from Praga",
+      "date": "1770",
+      "transformation": "None; original download"
+    },
+    {
+      "filename": "claude_monet_cliff_walk_at_pourville_1882.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg?oldid=1304375668",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:14.851790+00:00",
+      "sha256": "f2953408154b2d8d39b4da88a4492463b3a987b21f7cf7ea00a9346b407982c7",
+      "bytes": 3284146,
+      "artist": "Claude Monet",
+      "title": "Cliff Walk at Pourville",
+      "date": "1882",
+      "transformation": "None; original download"
+    },
+    {
+      "filename": "claude_monet_the_walk_argenteuil_1875.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%27En_promenade_pr%C3%A8s_d%27Argenteuil%27_by_Claude_Monet%2C_1875.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/%27En_promenade_pr%C3%A8s_d%27Argenteuil%27_by_Claude_Monet%2C_1875.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:%27En_promenade_pr%C3%A8s_d%27Argenteuil%27_by_Claude_Monet%2C_1875.jpg?oldid=1306948017",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:21.066602+00:00",
+      "sha256": "40710a364feebc61422c24a294801e1d2840d7cc11476f4d1490515e7d4df0af",
+      "bytes": 603788,
+      "artist": "Claude Monet",
+      "title": "Walk near Argenteuil",
+      "date": "1875",
+      "transformation": "None; original download"
+    },
+    {
+      "filename": "frederiksborg_castle_by_moonlight_by_johan_christian_dahl_1817.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:JC_Dahl%2C_Frederiksborg_slot_i_m%C3%A5neskin%2C_1817%2C_KMS967%2C_Statens_Museum_for_Kunst.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/JC_Dahl%2C_Frederiksborg_slot_i_m%C3%A5neskin%2C_1817%2C_KMS967%2C_Statens_Museum_for_Kunst.jpg/3840px-JC_Dahl%2C_Frederiksborg_slot_i_m%C3%A5neskin%2C_1817%2C_KMS967%2C_Statens_Museum_for_Kunst.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+      "revision": "https://commons.wikimedia.org/wiki/File:JC_Dahl%2C_Frederiksborg_slot_i_m%C3%A5neskin%2C_1817%2C_KMS967%2C_Statens_Museum_for_Kunst.jpg?oldid=1182801691",
+      "rights": "CC0-1.0; public-domain painting",
+      "downloaded_utc": "2026-11-29T07:51:22.857563+00:00",
+      "sha256": "f5f646d2d5be932c540c8c139bac4dc223ed97abd7ea8c2cffb84170ff2cbd3b",
+      "bytes": 1652201,
+      "artist": "Johan Christian Dahl",
+      "title": "Frederiksborg Castle by Moonlight (KMS967, Statens Museum for Kunst)",
+      "date": "1817",
+      "transformation": "Wikimedia-generated 3840px thumbnail; no local edits"
+    },
+    {
+      "filename": "johannes_vermeer_view_of_delft_c_1660_1661.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_WGA24643.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Johannes_Vermeer_-_View_of_Delft_-_WGA24643.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_WGA24643.jpg?oldid=1127946309",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:25.444612+00:00",
+      "sha256": "e25818d863e004f12f9bfdf1882da3555a9d414c5c1a6542ae5048e2cc8b025d",
+      "bytes": 154681,
+      "artist": "Johannes Vermeer",
+      "title": "View of Delft",
+      "date": "c. 1660–1661",
+      "transformation": "None; original download"
+    },
+    {
+      "filename": "john_atkinson_grimshaw_liverpool_quay_by_moonlight_c_1887.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_%281836-1893%29_-_Liverpool_Quay_by_Moonlight_-_T00902_-_Tate.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/5/5f/John_Atkinson_Grimshaw_%281836-1893%29_-_Liverpool_Quay_by_Moonlight_-_T00902_-_Tate.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_%281836-1893%29_-_Liverpool_Quay_by_Moonlight_-_T00902_-_Tate.jpg?oldid=1300537521",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:29.031240+00:00",
+      "sha256": "686de9b3c47d228db30dfb09689e40cdfd91a312e25ad401c25833a18f4bd0c4",
+      "bytes": 130603,
+      "artist": "John Atkinson Grimshaw",
+      "title": "Liverpool Quay by Moonlight",
+      "date": "1887",
+      "transformation": "None; original download"
+    },
+    {
+      "filename": "ivan_shishkin_rye_1878.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field%2C_1878.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Ivan_Ivanovich_Shishkin_-_Rye_field%2C_1878.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "revision": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field%2C_1878.jpg?oldid=1304687681",
+      "rights": "Public domain (PD-Art / Public Domain Mark 1.0)",
+      "downloaded_utc": "2026-11-29T07:51:30.912271+00:00",
+      "sha256": "4ce1929e428236165da1d33b63b212d37effa9ba5e7073610e7f1045d4aa46ca",
+      "bytes": 858393,
+      "artist": "Ivan Shishkin",
+      "title": "Rye",
+      "date": "1878",
+      "transformation": "None; original download"
+    }
+  ],
+  "preview": {
+    "filename": "preview.png",
+    "kind": "Unretouched Herdr screenshot",
+    "background": "mods/modern-background/images/thomas_cole_home_in_the_woods_1847.jpg",
+    "background_sha256": "112f975293b1cb6b4fb3e85d7759f1a1ae284944ae19fa9deda6f7fc90901e92",
+    "sha256": "4c7de02b76da989101127f6a06d1de5c0e3d12ddd53f2336908b1b6e3d1eccd3"
+  }
+}
