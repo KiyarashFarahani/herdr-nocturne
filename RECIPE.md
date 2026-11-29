@@ -98,7 +98,11 @@ backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
   run real programs; describe these capabilities when installing for someone.
 - Use `HERDR_APP_HOME` consistently for an alternate app home. The app picker
   reads the persisted folder, not a one-off environment variable in your shell.
-- No background sources are bundled. If the folder is empty, add images first.
+- Eight starter paintings are bundled under `mods/modern-background/images/`.
+  On first application, `initialize.py` fills an empty `~/Pictures/backgrounds`
+  and saves the directory, preserving existing images and configured folders.
+  After initialization users can replace or delete the images freely.
+  See `ARTWORKS.md` for credits. If users later empty the folder, add images first.
   Each in-app shuffle creates a timestamped JPEG; old cache images are not
   automatically removed. The optional scheduler updates the fixed JPEG, while
   Shuffle applies a timestamped one; scheduling does not guarantee live rotation
@@ -115,7 +119,8 @@ backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
 
 1. Copy the layout JSON/SVG, theme JSON, and all six mod folders into their
    matching folders under `~/.config/herdr-app`, preserving existing names.
-2. Put images in `~/Pictures/backgrounds`, or run
+2. Run `python3 mods/modern-background/initialize.py` to install the starter
+   images, or run
    `HERDR_BACKGROUND_DIR="$HOME/Pictures/landscapes" ./scripts/rotate-background.sh`
    to select and remember another folder. Confirm a JPEG and config are written.
 3. `herdr-app check` passes for each included mod. Switch with

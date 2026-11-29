@@ -17,3 +17,7 @@ transparent surfaces, warm colors, pane framing, and background shuffle control.
 Nocturne's original contributions are licensed under the MIT License in LICENSE.
 The screenshot is a visual preview; the repository does not bundle the
 background image shown in it as a reusable image asset.
+
+Bundled starter paintings in mods/modern-background/images/ reproduce
+public-domain artworks. See ARTWORKS.md for artists, titles, dates, and
+source records; Nocturne's MIT license does not assert ownership of the art.

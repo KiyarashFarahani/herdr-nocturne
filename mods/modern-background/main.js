@@ -8,8 +8,13 @@ const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 export default class ModernBackground extends View {
   init(_props, cx) {
     if (!checking()) {
-      this.pick(cx);
       cx.spawn(async (cx) => {
+        const setup = await exec("python3", [`${appHome()}/mods/modern-background/initialize.py`, appHome(), home()]);
+        if (setup.code !== 0) {
+          notify({ title: "Nocturne backgrounds", body: setup.stderr || "Could not install starter images.", level: "error" });
+          return;
+        }
+        await this.pick(cx);
         for (;;) {
           if (await nextCommand() === "shuffle") await this.pick(cx);
         }

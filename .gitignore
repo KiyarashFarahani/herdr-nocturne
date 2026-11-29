@@ -5,3 +5,4 @@ backgrounds/
 *.png
 *.webp
 !preview.png
+!mods/modern-background/images/*.jpg

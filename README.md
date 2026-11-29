@@ -2,7 +2,7 @@
 
 Nocturne is a warm, photo-backed Herdr layout for macOS. It combines a
 translucent sidebar, rounded terminal panes, dusk-colored controls, agent
-status sections, and a rotating personal-photo background.
+status sections, and a rotating painting background you can replace with your own images.
 
 ![Nocturne preview](preview.png)
 
@@ -11,8 +11,7 @@ status sections, and a rotating personal-photo background.
 - Herdr app with support for custom layouts and mods
 - macOS (`sips` is used to normalize images to JPEG)
 - Python 3 for the background rotation script
-- At least one image in `~/Pictures/backgrounds`, or another directory set
-  with `HERDR_BACKGROUND_DIR`
+- Eight starter paintings are included; you can add your own images later
 
 Supported source formats are `.jpg`, `.jpeg`, `.png`, and `.webp`.
 
@@ -27,9 +26,10 @@ cp themes/nocturne.json ~/.config/herdr-app/themes/
 cp -R mods/* ~/.config/herdr-app/mods/
 ```
 
-Pick an initial background and switch to the layout:
+Install the starter images, pick an initial background, and switch to the layout:
 
 ```sh
+python3 mods/modern-background/initialize.py
 ./scripts/rotate-background.sh
 herdr-app do layout.switch '{"name":"nocturne"}'
 ```
@@ -42,6 +42,15 @@ herdr-app check ~/.config/herdr-app/mods/modern-tabs
 ```
 
 ## Backgrounds
+
+Eight starter paintings are bundled in `mods/modern-background/images/`.
+On first application, Nocturne copies them to `~/Pictures/backgrounds` if that
+folder has no supported images and no background folder has been configured.
+Existing images and saved folder preferences are preserved. Later applications
+leave the folder alone, so you can add, replace, or delete images there freely.
+The initializer above performs the same setup for manual installation.
+See [ARTWORKS.md](ARTWORKS.md) for painting credits and public-domain sources.
+
 
 The automatic script chooses a random image and writes:
 
@@ -120,9 +129,9 @@ launchctl bootout "gui/$(id -u)/com.kiyarash.herdr-nocturne"
 
 ## Sharing
 
-The screenshot previews the design; users supply their own background images.
-Background source images are not bundled. Do not commit contents from
-`~/Pictures/backgrounds`.
+The eight starter paintings are the only bundled background images. Additions
+to your personal `~/Pictures/backgrounds` folder are not automatically included
+in this repository. Painting credits and source records are in `ARTWORKS.md`.
 
 For Herdr’s public layout catalog, publish the repository with the GitHub
 topic:
