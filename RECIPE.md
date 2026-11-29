@@ -1,6 +1,6 @@
 # Nocturne
 
-Nocturne is a transparent, relaxing Herdr theme and layout for macOS. Warm,
+Nocturne is a transparent, relaxing Herdr theme and layout for Linux, macOS, and Windows. Warm,
 muted controls and translucent surfaces let your chosen images show through
 while keeping terminals and agent activity readable. Choose a directory of
 backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
@@ -28,12 +28,12 @@ backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
 
 - Pick a random local JPG, JPEG, PNG, or WebP at layout startup and on
   **Shuffle**. Read subdirectories too. With random selection, the same image
-  may be selected again. Convert the choice to JPEG and apply it immediately.
+  may be selected again. Copy the choice without converting its format and apply it immediately.
 - The default image folder is `~/Pictures/backgrounds`. Both pickers read
   `nocturne-background.json` in Herdr's app home. Its `directory` is an
   absolute path. Running the standalone script with `HERDR_BACKGROUND_DIR`
-  remembers a new folder after successful conversion. No restart is required.
-- On missing images or failed conversion, keep the current background and
+  remembers a new folder after a successful copy. No restart is required.
+- On missing images or failed copying, keep the current background and
   show an error notification. Shuffle must not silently claim success.
 - Clicking a space selects it; right-click opens its menu; dragging reorders
   spaces. Group remote machines and nest Git worktrees beneath their checkout,
@@ -80,17 +80,19 @@ backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
   `window()`, and `layout()`. Commands select/reorder spaces and tabs, focus/
   split/zoom/close panes, resize/show/hide layout nodes, and open overlays.
   Shared state, local storage, timers, and folder watches keep navigation current.
-- Background selection runs local `find`, `mkdir`, and macOS `sips`. Spaces
+- Background selection runs the bundled Python script using only its standard library. Spaces
   runs Git inspection and `hc` machine commands, including machine reconnection
   when requested. There are no direct `fetch` calls in the bundled mods;
   remote machine operations use Herdr's existing connections.
-- `scripts/rotate-background.sh` uses Python 3 and `sips`, writes
-  `backgrounds/nocturne-current.jpg`, and remembers the chosen source folder.
+- `scripts/rotate-background.py` uses Python 3, writes
+  `backgrounds/nocturne-current.<original-extension>`, and remembers the chosen source folder.
   The optional launchd job runs it at login and every 900 seconds.
 
 ## Watch out
 
-- Target macOS with `sips`, Python 3, and Herdr custom-layout/mod support.
+- Target Linux, macOS, and Windows with Python 3 and Herdr custom-layout/mod support.
+  On Windows try `py -3`, `python`, then `python3`; elsewhere try `python3`, then `python`.
+  Pass paths as process arguments and let Python handle drive letters and Unicode.
   Initial mod checks were verified with Herdr 0.1.18. Built-in asset paths and
   commands can change across versions; keep them in the dependency inventory.
 - All background operations are local even while viewing a remote space.
@@ -103,9 +105,9 @@ backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
   and saves the directory, preserving existing images and configured folders.
   After initialization users can replace or delete the images freely.
   See `ARTWORKS.md` for credits. If users later empty the folder, add images first.
-  Each in-app shuffle creates a timestamped JPEG; old cache images are not
-  automatically removed. The optional scheduler updates the fixed JPEG, while
-  Shuffle applies a timestamped one; scheduling does not guarantee live rotation
+  Each in-app shuffle creates a uniquely named image; old cache images are not
+  automatically removed. The optional scheduler updates the fixed image, while
+  Shuffle applies a uniquely named one; scheduling does not guarantee live rotation
   after Shuffle has changed the active background path.
 - Install alongside existing layouts. If a `modern-*` name is already taken,
   rename the incoming mod and all its references rather than overwriting it.
@@ -122,11 +124,11 @@ backgrounds, then use **Shuffle** in Herdr's top bar to change the scene.
 2. Run `python3 mods/modern-background/initialize.py` to install the starter
    images, or run
    `HERDR_BACKGROUND_DIR="$HOME/Pictures/landscapes" ./scripts/rotate-background.sh`
-   to select and remember another folder. Confirm a JPEG and config are written.
+   to select and remember another folder. Confirm an image and config are written.
 3. `herdr-app check` passes for each included mod. Switch with
    `herdr-app do layout.switch '{"name":"nocturne"}'` and inspect the window.
 4. Shuffle uses the remembered folder and changes the active background path
-   to `backgrounds/nocturne-<timestamp>.jpg`. A missing/empty folder shows an
+   to `backgrounds/nocturne-<id>.<original-extension>`. A missing/empty folder shows an
    error and leaves the current background intact.
 5. Tabs, pane hover controls, sidebar collapse, agent sorting/status, and
    Files/Changes work. Changing spaces restores each space's panel selection.

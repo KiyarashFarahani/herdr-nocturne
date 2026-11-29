@@ -1,6 +1,6 @@
 # Herdr Nocturne
 
-Nocturne is a warm, photo-backed Herdr layout for macOS. It combines a
+Nocturne is a warm, photo-backed Herdr layout for Linux, macOS, and Windows. It combines a
 translucent sidebar, rounded terminal panes, dusk-colored controls, agent
 status sections, and a rotating painting background you can replace with your own images.
 
@@ -9,15 +9,14 @@ status sections, and a rotating painting background you can replace with your ow
 ## Requirements
 
 - Herdr app with support for custom layouts and mods
-- macOS (`sips` is used to normalize images to JPEG)
-- Python 3 for the background rotation script
+- Python 3 available to Herdr as `python3`, `python`, or `py -3` (Windows)
 - Eight starter paintings are included; you can add your own images later
 
 Supported source formats are `.jpg`, `.jpeg`, `.png`, and `.webp`.
 
 ## Install
 
-From this repository:
+On Linux or macOS, from this repository:
 
 ```sh
 mkdir -p ~/.config/herdr-app/layouts ~/.config/herdr-app/themes ~/.config/herdr-app/mods
@@ -33,6 +32,26 @@ python3 mods/modern-background/initialize.py
 ./scripts/rotate-background.sh
 herdr-app do layout.switch '{"name":"nocturne"}'
 ```
+
+On Windows, use PowerShell from the checkout (install Python 3 first):
+
+```powershell
+$appHome = if ($env:HERDR_APP_HOME) { $env:HERDR_APP_HOME } else { "$HOME/.config/herdr-app" }
+New-Item -ItemType Directory -Force "$appHome/layouts", "$appHome/themes", "$appHome/mods" | Out-Null
+Copy-Item layouts/nocturne.json, layouts/nocturne.svg "$appHome/layouts/"
+Copy-Item themes/nocturne.json "$appHome/themes/"
+Copy-Item mods/* "$appHome/mods/" -Recurse
+py -3 mods/modern-background/initialize.py $appHome
+py -3 scripts/rotate-background.py $appHome
+herdr-app do layout.switch --name nocturne
+```
+
+Use `python` instead of `py -3` if your Python installation has no launcher.
+The default image folder on Windows is `$HOME/Pictures/backgrounds`.
+To choose another folder, set `$env:HERDR_BACKGROUND_DIR = "D:/My Pictures"`
+and run `py -3 scripts/rotate-background.py` again. In the JSON configuration,
+use forward slashes (`D:/My Pictures`) or escaped backslashes.
+Keep the complete `modern-background` folder, including its Python script and images.
 
 The layout and mods hot-reload while Herdr is running. To validate a mod:
 
@@ -52,10 +71,11 @@ The initializer above performs the same setup for manual installation.
 See [ARTWORKS.md](ARTWORKS.md) for painting credits and public-domain sources.
 
 
-The automatic script chooses a random image and writes:
+The portable script (`python3 scripts/rotate-background.py`, or `py -3` on
+Windows) chooses a random image and writes it with its original extension:
 
 ```text
-~/.config/herdr-app/backgrounds/nocturne-current.jpg
+~/.config/herdr-app/backgrounds/nocturne-current.<jpg|jpeg|png|webp>
 ```
 
 Choose another source directory (the script remembers it for Shuffle and future runs):
@@ -74,8 +94,8 @@ The selected folder is stored in `~/.config/herdr-app/nocturne-background.json`:
 Both the script and the app read this file. Without it they use
 `~/Pictures/backgrounds`. You can edit the file directly; use an absolute path.
 `HERDR_BACKGROUND_DIR` overrides the saved folder for the script and saves the
-new choice after a successful conversion. You do not need to restart Herdr.
-Missing folders, empty folders, and conversion failures show an in-app error.
+new choice after a successful copy. You do not need to restart Herdr.
+Missing folders, empty folders, and copy failures show an in-app error.
 
 The in-app **Shuffle** button uses the live Herdr mod and creates a
 cache-busting image under `~/.config/herdr-app/backgrounds/`, then applies the
@@ -88,9 +108,9 @@ herdr-app do modern-background.shuffle
 ```
 
 `{"ok":true}` means Herdr accepted the command. The active layout should also
-show a new `backgrounds/nocturne-<timestamp>.jpg` image path.
+show a new `backgrounds/nocturne-<id>.<original-extension>` image path.
 
-## Optional automatic rotation
+## Optional automatic rotation (macOS)
 
 `com.kiyarash.herdr-nocturne.plist` is an optional macOS `launchd` job that
 runs the script at login and every 15 minutes. Replace its placeholder paths
@@ -158,5 +178,7 @@ node tests/background-mod.mjs
 herdr-app check mods/modern-background
 ```
 
-The first check uses real macOS image conversion in a temporary folder. The
-second checks the mod's folder selection and error paths with mocked Herdr APIs.
+The Python checks exercise installation and image copying in temporary folders.
+The JavaScript checks cover macOS/Linux/Windows launcher selection and errors
+with mocked Herdr APIs. GitHub Actions runs both checks on all three OSes.
+These checks do not replace a visual Herdr smoke test on each desktop.
